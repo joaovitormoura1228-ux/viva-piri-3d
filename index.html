@@ -104,8 +104,12 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 .marcada .ferr .tag{display:inline}
 .nome{display:block;width:min(100%,380px);margin:0 auto 22px;padding:12px 4px;border:0;border-bottom:1px solid #3a3a3a;background:transparent;color:var(--ink);font:400 16px Montserrat,system-ui,sans-serif;text-align:center}
 .nome:focus{outline:none;border-bottom-color:var(--red)}
-.depois{display:none;margin-top:22px}
-.depois.on{display:block}
+.opc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;text-align:left;margin-top:8px}
+.op{border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px}
+.op h3{margin:0;font-weight:500;font-size:20px;letter-spacing:.02em}
+.op p{margin:0 0 6px;color:var(--mut);font-size:14px;max-width:none}
+.opn{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.op button{justify-content:center;width:100%}
 #msg.erro{color:#ff8a8a}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:12px}
 #zoom img{max-width:100%;max-height:100%;border-radius:8px}
@@ -124,7 +128,7 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
   <p class="by">Render realizado por JV Arts</p>
 </header>
 <div class="hero"><img src="img/V1_37.jpg" alt="Viva Piri 2026" width="2000" height="1125"></div>
-<p class="guia">A seguir estão as 40 imagens do projeto para a sua aprovação. <em>Se tiver alguma correção</em>, escreva no campo logo abaixo da imagem. Se estiver tudo certo, é só deixar em branco. Você também pode <em>marcar na imagem</em> com a canetinha vermelha. No final, toque em <em>Enviar correções</em>: um PDF com tudo chega direto para a JV Arts.</p>
+<p class="guia">A seguir estão as 40 imagens do projeto para a sua aprovação. <em>Se tiver alguma correção</em>, escreva no campo logo abaixo da imagem. Se estiver tudo certo, é só deixar em branco. Você também pode <em>marcar na imagem</em> com a canetinha vermelha (botão vermelho no canto da foto). No final, envie por e-mail e também baixe o PDF e mande no WhatsApp da JV Arts.</p>
 <div class="tit">Visão geral</div>
 <nav class="ind" id="ind" aria-label="Índice das imagens"></nav>
 <p class="dica">Toque numa miniatura para ir direto à imagem. As marcadas em vermelho já têm correção.</p>
@@ -132,14 +136,13 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 <main id="lista"></main>
 <section class="fim" id="fimx">
   <h2>Terminou de revisar?</h2>
-  <p>Ao tocar em enviar, montamos um PDF com as imagens que você marcou e os textos de correção, e ele chega direto para a JV Arts. Imagens sem correção ficam como aprovadas.</p>
+  <p>Faça os dois passos abaixo. Nos dois vai um PDF com as imagens que você marcou e o texto de cada correção. Imagens sem correção ficam como aprovadas.</p>
   <input class="nome" id="nome" type="text" placeholder="Seu nome" autocomplete="name">
-  <div class="bts">
-    <button class="pri" id="enviar" type="button">Enviar correções</button>
-    <button class="sec2" id="baixar" type="button">Baixar PDF</button>
+  <div class="opc">
+    <div class="op"><span class="opn">Passo 1</span><h3>Enviar por e-mail</h3><p>O PDF vai direto para o e-mail da JV Arts. Basta um toque.</p><button class="pri" id="enviar" type="button">Enviar por e-mail</button></div>
+    <div class="op"><span class="opn">Passo 2</span><h3>Baixar PDF e mandar no WhatsApp</h3><p>Baixe o PDF e mande para a JV Arts no WhatsApp <span style="white-space:nowrap">(62) 99946-3402</span>.</p><button class="sec2" id="baixar" type="button">Baixar PDF</button><button class="sec2" id="zap" type="button">Mandar o PDF no WhatsApp</button></div>
   </div>
   <div id="msg" role="status"></div>
-  <div class="depois" id="depois"><div class="bts"><button class="sec2" id="zap" type="button">Enviar o PDF também no WhatsApp</button></div></div>
 </section>
 </div>
 <footer><img src="logo_3d.png" alt="JV Arts"><p>Render realizado por JV Arts</p></footer>
@@ -232,30 +235,48 @@ function carregaJsPDF(){if(window.jspdf)return Promise.resolve();return new Prom
 async function compoe(id,W){const im=new Image();im.src='img/'+id+'.jpg';await im.decode();const H=Math.round(W*9/16);const c=document.createElement('canvas');c.width=W;c.height=H;
   const ctx=c.getContext('2d');ctx.drawImage(im,0,0,W,H);tracos(ctx,W,H,draws[id]);return c.toDataURL('image/jpeg',W>1300?.74:.66)}
 let ultimo=null;
+async function dataLogo(){const im=new Image();im.src='logo_3d.png';await im.decode();const c=document.createElement('canvas');c.width=460;c.height=Math.round(460*im.naturalHeight/im.naturalWidth);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return {d:c.toDataURL('image/png'),r:c.height/c.width}}
 async function gerarPDF(){
   const lst=ids.filter(temCorr);await carregaJsPDF();const {jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});const PW=842,PH=595;
   const nm=(document.getElementById('nome').value||'').trim(),dt=new Date().toLocaleString('pt-BR');
-  doc.setFillColor(14,14,14);doc.rect(0,0,PW,PH,'F');
-  doc.setTextColor(224,27,34);doc.setFontSize(11);doc.text('VIVA PIRI 2026',PW/2,190,{align:'center',charSpace:3});
-  doc.setTextColor(245,245,245);doc.setFontSize(34);doc.text('Correções do Projeto 3D',PW/2,240,{align:'center'});
-  doc.setDrawColor(224,27,34);doc.setLineWidth(1);doc.line(PW/2-22,262,PW/2+22,262);
-  doc.setFontSize(13);doc.setTextColor(200,200,200);
-  doc.text((nm?'Enviado por '+nm+'  ·  ':'')+dt,PW/2,292,{align:'center'});
-  doc.text(lst.length?`${lst.length} ${lst.length===1?'imagem com correção':'imagens com correção'}  ·  ${N-lst.length} aprovadas`:'Nenhuma correção: todas as imagens aprovadas',PW/2,314,{align:'center'});
-  if(lst.length){doc.setFontSize(11);doc.setTextColor(150,150,150);doc.text('Imagens: '+lst.map(id=>String(ids.indexOf(id)+1).padStart(2,'0')).join(', '),PW/2,345,{align:'center',maxWidth:700})}
-  doc.setFontSize(10);doc.setTextColor(110,110,110);doc.text('Render realizado por JV Arts',PW/2,PH-40,{align:'center'});
+  const L=await dataLogo();
+  const sp=(t,y,size,rgb,cs,font)=>{doc.setFont('helvetica',font||'normal');doc.setFontSize(size);doc.setTextColor(...rgb);const w=doc.getTextWidth(t)+cs*(t.length-1);doc.text(t,(PW-w)/2,y,{charSpace:cs})};
+  const fundo=()=>{doc.setFillColor(14,14,14);doc.rect(0,0,PW,PH,'F');doc.setDrawColor(38,38,38);doc.setLineWidth(.8);
+    doc.moveTo(-20,PH*.30);doc.curveTo(PW*.3,PH*.18,PW*.65,PH*.42,PW+20,PH*.26);doc.stroke();
+    doc.moveTo(-20,PH*.80);doc.curveTo(PW*.35,PH*.92,PW*.62,PH*.70,PW+20,PH*.84);doc.stroke();
+    for(let i=0;i<120;i++){const t=i/119,k=1-Math.abs(t-.5)*2;doc.setFillColor(Math.round(58+166*k),Math.round(27*k),Math.round(2+32*k));doc.rect(PW*t,PH-5,PW/119+1,5,'F')}};
+  const faixa=(t,y,h)=>{const W=Math.min(PW*.62,doc.getTextWidth(t)+110);for(let i=0;i<60;i++){const k=i/59;doc.setFillColor(Math.round(90+119*k),Math.round(15*k),Math.round(3+17*k));doc.rect(W*k,y,W/59+1,h,'F')}
+    doc.setTextColor(255,255,255);doc.text(t,36,y+h/2+6)};
+  /* capa */
+  fundo();const lw=230;doc.addImage(L.d,'PNG',(PW-lw)/2,70,lw,lw*L.r,'logo');
+  sp('VIVA PIRI 2026',228,11,[224,27,34],3.2);
+  sp('Correções do Projeto 3D',272,32,[245,245,245],0,'bold');
+  doc.setDrawColor(224,27,34);doc.setLineWidth(1.2);doc.line(PW/2-24,292,PW/2+24,292);
+  sp((nm?'Enviado por '+nm+'   •   ':'')+dt,320,12.5,[205,205,205],0);
+  sp(lst.length?`${lst.length} ${lst.length===1?'imagem com correção':'imagens com correção'}   •   ${N-lst.length} aprovadas`:'Nenhuma correção: todas as imagens aprovadas',342,12.5,[205,205,205],0);
+  if(lst.length){const nums=lst.map(id=>String(ids.indexOf(id)+1).padStart(2,'0'));
+    const bw=34,gap=8,porL=Math.min(nums.length,14);let y=378;
+    for(let r=0;r*porL<nums.length;r++){const fila=nums.slice(r*porL,(r+1)*porL);const tw=fila.length*bw+(fila.length-1)*gap;let x=(PW-tw)/2;
+      for(const n of fila){doc.setDrawColor(224,27,34);doc.setLineWidth(.8);doc.roundedRect(x,y,bw,22,4,4,'S');doc.setFontSize(10.5);doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.text(n,x+bw/2,y+15,{align:'center'});x+=bw+gap}y+=30}
+    doc.setFont('helvetica','normal')}
+  sp('RENDER REALIZADO POR JV ARTS',PH-34,8.5,[120,120,120],2.4);
+  /* páginas */
   const W=lst.length>20?1200:1500;
   for(let k=0;k<lst.length;k++){const id=lst[k];aviso(`Montando o PDF... imagem ${k+1} de ${lst.length}`);
-    const dataUrl=await compoe(id,W);doc.addPage();const n=ids.indexOf(id)+1;
-    doc.setTextColor(20,20,20);doc.setFontSize(16);doc.text('Imagem '+String(n).padStart(2,'0'),36,38);
-    doc.setFontSize(9);doc.setTextColor(140,140,140);doc.text('Viva Piri 2026  ·  JV Arts',PW-36,38,{align:'right'});
-    const iw=PW-72,ih=iw*9/16,iy=50;doc.addImage(dataUrl,'JPEG',36,iy,iw,ih);
-    const t=(ta(id).value||'').trim();let y=iy+ih+22;
-    doc.setFontSize(10);doc.setTextColor(224,27,34);doc.text('CORREÇÃO',36,y);y+=15;
-    doc.setFontSize(11.5);doc.setTextColor(20,20,20);
-    const linhas=doc.splitTextToSize(t||(draws[id]&&draws[id].length?'Ver marcação em vermelho na imagem.':''),PW-72);
-    for(const l of linhas){if(y>PH-20){doc.addPage();y=40}doc.text(l,36,y);y+=15}}
+    const dataUrl=await compoe(id,W);doc.addPage();fundo();const n=ids.indexOf(id)+1;
+    const lw2=92;doc.addImage(L.d,'PNG',PW-36-lw2,20,lw2,lw2*L.r,'logo');
+    doc.setFont('helvetica','bold');doc.setFontSize(17);faixa('IMAGEM '+String(n).padStart(2,'0')+'  —  CORREÇÃO',24,34);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(170,170,170);doc.text('VIVA PIRI 2026   |   PROJETO 3D   |   IMAGEM '+n+' DE '+N,36,74,{charSpace:.6});
+    const t=(ta(id).value||'').trim();
+    doc.setFontSize(11.5);const linhas=doc.splitTextToSize(t||'Ver marcação em vermelho na imagem.',PW-112);
+    const txtH=Math.min(linhas.length,6)*15+40;
+    const maxH=PH-90-txtH-26,iw0=PW-72;let iw=iw0,ih=iw*9/16;if(ih>maxH){ih=maxH;iw=ih*16/9}
+    const ix=(PW-iw)/2,iy=88;doc.addImage(dataUrl,'JPEG',ix,iy,iw,ih);doc.setDrawColor(90,90,90);doc.setLineWidth(.6);doc.rect(ix,iy,iw,ih,'S');
+    let y=iy+ih+16;doc.setFillColor(28,28,28);doc.setDrawColor(224,27,34);doc.rect(ix,y,iw,txtH,'F');doc.setLineWidth(2);doc.line(ix,y,ix,y+txtH);
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(224,27,34);doc.text('CORREÇÃO',ix+16,y+20,{charSpace:1.6});
+    doc.setFont('helvetica','normal');doc.setFontSize(11.5);doc.setTextColor(240,240,240);let yy=y+38;
+    for(let j=0;j<linhas.length;j++){if(j===6){doc.addPage();fundo();yy=60;doc.setFontSize(11.5);doc.setTextColor(240,240,240)}if(j>6&&yy>PH-30){doc.addPage();fundo();yy=60}doc.text(linhas[j],ix+16,yy);yy+=15}}
   const blob=doc.output('blob');const nomeArq='Correcoes Viva Piri 2026'+(nm?' - '+nm.replace(/[^\p{L}\p{N} ]/gu,'').slice(0,40):'')+'.pdf';
   ultimo=new File([blob],nomeArq,{type:'application/pdf'});return ultimo}
 function baixa(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
@@ -266,8 +287,8 @@ bE.addEventListener('click',async()=>{bE.disabled=bB.disabled=true;
     fd.append('_subject','Correções Viva Piri 2026'+(nm?' - '+nm:''));fd.append('_captcha','false');fd.append('_template','box');
     fd.append('Cliente',nm||'(não informado)');fd.append('Correções',resumo());fd.append('attachment',f,f.name);
     const ac=new AbortController(),to=setTimeout(()=>ac.abort(),40000);await fetch('https://formsubmit.co/'+EMAIL,{method:'POST',body:fd,mode:'no-cors',signal:ac.signal});clearTimeout(to);
-    aviso('Pronto! Suas correções foram enviadas para a JV Arts. Obrigado!');document.getElementById('depois').classList.add('on')}
-  catch(e){aviso('Não consegui enviar daqui. Toque em "Baixar PDF" e mande o arquivo no WhatsApp da JV Arts.',true);document.getElementById('depois').classList.add('on')}
+    aviso('Pronto! Suas correções foram enviadas para o e-mail da JV Arts. Obrigado!');0}
+  catch(e){aviso('Não consegui enviar por e-mail daqui. Faça o Passo 2: baixe o PDF e mande no WhatsApp da JV Arts.',true);0}
   bE.disabled=bB.disabled=false});
 bB.addEventListener('click',async()=>{bB.disabled=true;try{const f=await gerarPDF();baixa(f);aviso('PDF baixado.')}catch(e){aviso('Não foi possível gerar o PDF neste aparelho.',true)}bB.disabled=false});
 document.getElementById('zap').addEventListener('click',async()=>{try{const f=ultimo||await gerarPDF();
