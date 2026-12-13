@@ -262,7 +262,7 @@ bE.addEventListener('click',async()=>{bE.disabled=bB.disabled=true;
     const fd=new FormData();const nm=(document.getElementById('nome').value||'').trim();
     fd.append('_subject','Correções Viva Piri 2026'+(nm?' - '+nm:''));fd.append('_captcha','false');fd.append('_template','box');
     fd.append('Cliente',nm||'(não informado)');fd.append('Correções',resumo());fd.append('attachment',f,f.name);
-    await fetch('https://formsubmit.co/'+EMAIL,{method:'POST',body:fd,mode:'no-cors'});
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),40000);await fetch('https://formsubmit.co/'+EMAIL,{method:'POST',body:fd,mode:'no-cors',signal:ac.signal});clearTimeout(to);
     aviso('Pronto! Suas correções foram enviadas para a JV Arts. Obrigado!');document.getElementById('depois').classList.add('on')}
   catch(e){aviso('Não consegui enviar daqui. Toque em "Baixar PDF" e mande o arquivo no WhatsApp da JV Arts.',true);document.getElementById('depois').classList.add('on')}
   bE.disabled=bB.disabled=false});
