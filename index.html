@@ -61,6 +61,7 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 .linha{height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
 .barra{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(14,14,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .4s ease}
 .barra.on{transform:none}
+@media(max-width:480px){.barra .in{font-size:10px;letter-spacing:.08em;gap:8px}.barra .lbl{display:none}.barra img{height:24px}}
 .barra .in{max-width:1080px;margin:0 auto;padding:10px clamp(18px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .barra img{height:28px;width:auto}
 .barra b{color:var(--ink);font-weight:500}
@@ -81,6 +82,28 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 .nav{display:flex;justify-content:flex-end;gap:18px;margin-top:10px}
 .nav a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:6px 0}
 .nav a:hover{color:var(--ink)}
+.img{position:relative}
+.img canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.desenho .img{box-shadow:0 0 0 2px var(--red),0 24px 60px -28px rgba(0,0,0,.95)}
+.desenho .img canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.desenho .img img{cursor:crosshair}
+.ferr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ferr button{min-height:40px;padding:8px 16px;font-size:11px;letter-spacing:.16em}
+.ferr .caneta{background:transparent;color:var(--ink);border:1px solid #3a3a3a;display:inline-flex;gap:8px}
+.ferr .caneta svg{width:15px;height:15px;stroke:var(--red)}
+.desenho .ferr .caneta{background:var(--red);border-color:var(--red)}
+.desenho .ferr .caneta svg{stroke:#fff}
+.ferr .so{display:none;background:transparent;color:var(--mut);border:1px solid #2e2e2e}
+.desenho .ferr .so{display:inline-flex}
+.ferr .ajuda{display:none;font-size:12px;color:var(--mut);letter-spacing:.04em}
+.desenho .ferr .ajuda{display:block;width:100%}
+.ferr .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:none}
+.marcada .ferr .tag{display:inline}
+.nome{display:block;width:min(100%,380px);margin:0 auto 22px;padding:12px 4px;border:0;border-bottom:1px solid #3a3a3a;background:transparent;color:var(--ink);font:400 16px Montserrat,system-ui,sans-serif;text-align:center}
+.nome:focus{outline:none;border-bottom-color:var(--red)}
+.depois{display:none;margin-top:22px}
+.depois.on{display:block}
+#msg.erro{color:#ff8a8a}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:12px}
 #zoom img{max-width:100%;max-height:100%;border-radius:8px}
 #zoom.on{display:flex}
@@ -88,7 +111,7 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 </style>
 </head>
 <body>
-<div class="barra" id="barra"><div class="in"><img src="logo_3d.png" alt="JV Arts"><span>Imagem <b id="bAt">01</b> / 40</span><a class="c" href="#fimx" style="color:inherit;text-decoration:none"><b id="bC">0</b> <i id="bL" style="font-style:normal">correções</i> · <u style="text-decoration:none;color:var(--ink)">Enviar</u></a></div><div class="prog" id="prog"></div></div>
+<div class="barra" id="barra"><div class="in"><img src="logo_3d.png" alt="JV Arts"><span><i class="lbl" style="font-style:normal">Imagem </i><b id="bAt">01</b> / 40</span><a class="c" href="#fimx" style="color:inherit;text-decoration:none"><b id="bC">0</b> <i id="bL" style="font-style:normal">correções</i> · <u style="text-decoration:none;color:var(--ink)">Enviar</u></a></div><div class="prog" id="prog"></div></div>
 <div class="wrap">
 <header class="capa">
   <img class="logo" src="logo_3d.png" alt="JV Arts">
@@ -98,7 +121,7 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
   <p class="by">Render realizado por JV Arts</p>
 </header>
 <div class="hero"><img src="img/V1_37.jpg" alt="Viva Piri 2026" width="2000" height="1125"></div>
-<p class="guia">A seguir estão as 40 imagens do projeto para a sua aprovação. <em>Se tiver alguma correção</em>, escreva no campo logo abaixo da imagem. Se estiver tudo certo, é só deixar em branco. No final, é só tocar em <em>Enviar correções</em> que elas chegam direto no WhatsApp da JV Arts.</p>
+<p class="guia">A seguir estão as 40 imagens do projeto para a sua aprovação. <em>Se tiver alguma correção</em>, escreva no campo logo abaixo da imagem. Se estiver tudo certo, é só deixar em branco. Você também pode <em>marcar na imagem</em> com a canetinha vermelha. No final, toque em <em>Enviar correções</em>: um PDF com tudo chega direto para a JV Arts.</p>
 <div class="tit">Visão geral</div>
 <nav class="ind" id="ind" aria-label="Índice das imagens"></nav>
 <p class="dica">Toque numa miniatura para ir direto à imagem. As marcadas em vermelho já têm correção.</p>
@@ -106,12 +129,14 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 <main id="lista"></main>
 <section class="fim" id="fimx">
   <h2>Terminou de revisar?</h2>
-  <p>Toque no botão abaixo para enviar todas as correções direto para o WhatsApp da JV Arts. Imagens sem correção ficam como aprovadas.</p>
+  <p>Ao tocar em enviar, montamos um PDF com as imagens que você marcou e os textos de correção, e ele chega direto para a JV Arts. Imagens sem correção ficam como aprovadas.</p>
+  <input class="nome" id="nome" type="text" placeholder="Seu nome" autocomplete="name">
   <div class="bts">
-    <a class="bt pri" id="wa" href="https://wa.me/5562999463402" target="_blank" rel="noopener">Enviar correções</a>
-    <button class="sec2" id="copiar" type="button">Copiar correções</button>
+    <button class="pri" id="enviar" type="button">Enviar correções</button>
+    <button class="sec2" id="baixar" type="button">Baixar PDF</button>
   </div>
   <div id="msg" role="status"></div>
+  <div class="depois" id="depois"><div class="bts"><button class="sec2" id="zap" type="button">Enviar o PDF também no WhatsApp</button></div></div>
 </section>
 </div>
 <footer><img src="logo_3d.png" alt="JV Arts"><p>Render realizado por JV Arts</p></footer>
@@ -123,7 +148,8 @@ const N=40, ids=Array.from({length:N},(_,i)=>'V1_'+(i+1));
 const lista=document.getElementById('lista');
 lista.innerHTML=ids.map((id,i)=>`<article class="foto" id="f${i+1}">
 <div class="cab"><div class="num"><b>${String(i+1).padStart(2,'0')}</b><span>/ ${N}</span></div><div class="st" id="st-${id}"></div></div>
-<div class="img"><img src="img/${id}.jpg" alt="Imagem ${i+1}" loading="${i<2?'eager':'lazy'}" decoding="async" width="2000" height="1125"></div>
+<div class="img"><img src="img/${id}.jpg" alt="Imagem ${i+1}" loading="${i<2?'eager':'lazy'}" decoding="async" width="2000" height="1125"><canvas data-id="${id}"></canvas></div>
+<div class="ferr"><button type="button" class="caneta" data-a="pen" data-id="${id}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Marcar na imagem</span></button><button type="button" class="so" data-a="undo" data-id="${id}">Desfazer</button><button type="button" class="so" data-a="clear" data-id="${id}">Limpar</button><span class="tag">Imagem marcada</span><span class="ajuda">Circule ou risque com o dedo (ou o mouse) onde quer a correção. Toque em Concluir quando terminar.</span></div>
 <textarea id="t-${id}" data-id="${id}" placeholder="Se tiver alguma correção, escreva aqui"></textarea>
 </article>`).join('');
 document.getElementById('ind').innerHTML=ids.map((id,i)=>`<a href="#f${i+1}" id="i-${id}"><img src="mini/${id}.jpg" alt="" loading="lazy" width="480" height="270"><span>${String(i+1).padStart(2,'0')}</span></a>`).join('');
@@ -131,9 +157,11 @@ for(const a of document.querySelectorAll('.foto')){const nv=document.createEleme
 const LS='vivapiri-correcoes-v1';
 let local={};try{local=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 const ta=id=>document.getElementById('t-'+id), st=id=>document.getElementById('st-'+id);
-function marca(el){const t=el.value.trim()!=='';el.classList.toggle('tem',t);const a=document.getElementById('i-'+el.dataset.id);if(a)a.classList.toggle('tem',t);conta()}
-function conta(){const n=ids.filter(id=>(ta(id).value||'').trim()).length;const b=document.getElementById('bC');if(b){b.textContent=n;document.getElementById('bL').textContent=n===1?'correção':'correções'}}
-for(const id of ids){const el=ta(id);if(local[id]){el.value=local[id];marca(el)}}
+const LSD='vivapiri-marcas-v1';let draws={};try{draws=JSON.parse(localStorage.getItem(LSD)||'{}')}catch(e){}
+const temCorr=id=>!!((ta(id).value||'').trim()||(draws[id]&&draws[id].length));
+function marca(el){const id=el.dataset.id;el.classList.toggle('tem',el.value.trim()!=='');const a=document.getElementById('i-'+id);if(a)a.classList.toggle('tem',temCorr(id));document.getElementById('f'+(ids.indexOf(id)+1)).classList.toggle('marcada',!!(draws[id]&&draws[id].length));conta()}
+function conta(){const n=ids.filter(temCorr).length;const b=document.getElementById('bC');if(b){b.textContent=n;document.getElementById('bL').textContent=n===1?'correção':'correções'}}
+for(const id of ids){const el=ta(id);if(local[id])el.value=local[id];if(local[id]||draws[id])marca(el)}
 function salvaLocal(){try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}
 let db=null;const timers={},enviando={},pend={};
 function status(id,t,ok){const s=st(id);s.textContent=t;s.classList.toggle('ok',!!ok)}
@@ -146,16 +174,17 @@ async function grava(id){
   enviando[id]=0;if(pend[id]){pend[id]=0;grava(id)}
 }
 lista.addEventListener('input',e=>{const el=e.target;if(el.tagName!=='TEXTAREA')return;const id=el.dataset.id;local[id]=el.value;salvaLocal();marca(el);status(id,'Digitando...');clearTimeout(timers[id]);timers[id]=setTimeout(()=>grava(id),1000);atualizaWa()});
-lista.addEventListener('click',e=>{if(e.target.tagName==='IMG'){const z=document.getElementById('zoom');z.querySelector('img').src=e.target.src;z.classList.add('on')}});
+lista.addEventListener('click',e=>{if(e.target.tagName==='IMG'&&!e.target.closest('.desenho')){const z=document.getElementById('zoom');z.querySelector('img').src=e.target.src;z.classList.add('on')}});
 document.getElementById('zoom').addEventListener('click',e=>e.currentTarget.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('zoom').classList.remove('on')});
 function resumo(){
-  const c=ids.map((id,i)=>[i+1,(local[id]||'').trim()]).filter(x=>x[1]);
-  if(!c.length)return 'Projeto 3D Realista - Viva Piri 2026\nRevisei todas as imagens: nenhuma correção.';
-  return 'Projeto 3D Realista - Viva Piri 2026\nCorreções:\n\n'+c.map(([n,t])=>`Imagem ${String(n).padStart(2,'0')}: ${t}`).join('\n\n')+`\n\nAs outras ${N-c.length} imagens estão aprovadas.`;
+  const c=ids.filter(temCorr).map(id=>{const t=(ta(id).value||'').trim(),d=draws[id]&&draws[id].length;return `Imagem ${String(ids.indexOf(id)+1).padStart(2,'0')}: ${t||'(sem texto)'}${d?' [marcada na imagem]':''}`});
+  const nm=(document.getElementById('nome').value||'').trim();
+  const cab='Projeto 3D Realista - Viva Piri 2026'+(nm?'\nCliente: '+nm:'');
+  if(!c.length)return cab+'\nRevisei todas as imagens: nenhuma correção.';
+  return cab+'\nCorreções:\n\n'+c.join('\n\n')+`\n\nAs outras ${N-c.length} imagens estão aprovadas.`;
 }
-function atualizaWa(){document.getElementById('wa').href='https://wa.me/5562999463402?text='+encodeURIComponent(resumo())}
-atualizaWa();
+function atualizaWa(){}
 const barra=document.getElementById('barra'),prog=document.getElementById('prog'),bAt=document.getElementById('bAt'),hero=document.querySelector('.hero');
 function rola(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';barra.classList.toggle('on',hero.getBoundingClientRect().bottom<0)}
 addEventListener('scroll',rola,{passive:true});rola();
@@ -164,7 +193,84 @@ if('IntersectionObserver' in window){
   const cur=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)bAt.textContent=e.target.id.slice(1).padStart(2,'0')},{rootMargin:'-45% 0px -45% 0px'});
   document.querySelectorAll('.foto').forEach(f=>{rev.observe(f);cur.observe(f)});
 }else document.body.classList.add('sem-js');
-document.getElementById('copiar').addEventListener('click',async()=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText(resumo());m.textContent='Correções copiadas.'}catch(e){m.textContent='Não foi possível copiar neste aparelho. Use o botão do WhatsApp.'}});
+
+/* canetinha */
+const COR='#ff1f1f';
+function salvaD(){try{localStorage.setItem(LSD,JSON.stringify(draws))}catch(e){}}
+function tracos(ctx,W,H,list){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=COR;
+  for(const st of list||[]){const p=st;if(p.length<2)continue;ctx.lineWidth=Math.max(2,W*0.0065);ctx.beginPath();ctx.moveTo(p[0]*W,p[1]*H);
+    if(p.length===2){ctx.lineTo(p[0]*W+.1,p[1]*H)}for(let k=2;k<p.length;k+=2)ctx.lineTo(p[k]*W,p[k+1]*H);ctx.stroke()}}
+function render(cv){const id=cv.dataset.id,r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const ctx=cv.getContext('2d');ctx.clearRect(0,0,w,h);tracos(ctx,w,h,draws[id])}
+const cvs=id=>document.querySelector('canvas[data-id="'+id+'"]');
+function renderTodos(){for(const id of ids)if(draws[id]&&draws[id].length)render(cvs(id))}
+addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(renderTodos,150)});
+renderTodos();setTimeout(renderTodos,800);
+let atual=null;
+lista.addEventListener('pointerdown',e=>{const cv=e.target;if(cv.tagName!=='CANVAS'||!cv.closest('.desenho'))return;e.preventDefault();
+  const id=cv.dataset.id,r=cv.getBoundingClientRect();cv.setPointerCapture(e.pointerId);
+  atual={id,cv,r,p:[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};(draws[id]=draws[id]||[]).push(atual.p);render(cv)});
+lista.addEventListener('pointermove',e=>{if(!atual)return;e.preventDefault();const {r,p,cv}=atual;
+  const x=+((e.clientX-r.left)/r.width).toFixed(4),y=+((e.clientY-r.top)/r.height).toFixed(4);const lx=p[p.length-2],ly=p[p.length-1];
+  if(Math.abs(x-lx)+Math.abs(y-ly)<0.002)return;p.push(x,y);render(cv)});
+function fimTraco(){if(!atual)return;const id=atual.id;atual=null;salvaD();marca(ta(id))}
+lista.addEventListener('pointerup',fimTraco);lista.addEventListener('pointercancel',fimTraco);
+lista.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,art=document.getElementById('f'+(ids.indexOf(id)+1)),cv=cvs(id);
+  if(b.dataset.a==='pen'){const on=!art.classList.contains('desenho');document.querySelectorAll('.desenho').forEach(x=>{x.classList.remove('desenho');x.querySelector('.caneta span').textContent='Marcar na imagem'});
+    if(on){art.classList.add('desenho');b.querySelector('span').textContent='Concluir';render(cv)}}
+  else if(b.dataset.a==='undo'){if(draws[id]&&draws[id].length){draws[id].pop();salvaD();render(cv);marca(ta(id))}}
+  else if(b.dataset.a==='clear'){draws[id]=[];salvaD();render(cv);marca(ta(id))}});
+/* PDF + envio */
+const EMAIL='joaovitormoura1228@gmail.com',ZAP='5562999463402';
+const msg=document.getElementById('msg');
+function aviso(t,erro){msg.textContent=t;msg.classList.toggle('erro',!!erro)}
+function carregaJsPDF(){if(window.jspdf)return Promise.resolve();return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('jspdf'));document.head.appendChild(sc)})}
+async function compoe(id,W){const im=new Image();im.src='img/'+id+'.jpg';await im.decode();const H=Math.round(W*9/16);const c=document.createElement('canvas');c.width=W;c.height=H;
+  const ctx=c.getContext('2d');ctx.drawImage(im,0,0,W,H);tracos(ctx,W,H,draws[id]);return c.toDataURL('image/jpeg',W>1300?.74:.66)}
+let ultimo=null;
+async function gerarPDF(){
+  const lst=ids.filter(temCorr);await carregaJsPDF();const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});const PW=842,PH=595;
+  const nm=(document.getElementById('nome').value||'').trim(),dt=new Date().toLocaleString('pt-BR');
+  doc.setFillColor(14,14,14);doc.rect(0,0,PW,PH,'F');
+  doc.setTextColor(224,27,34);doc.setFontSize(11);doc.text('VIVA PIRI 2026',PW/2,190,{align:'center',charSpace:3});
+  doc.setTextColor(245,245,245);doc.setFontSize(34);doc.text('Correções do Projeto 3D',PW/2,240,{align:'center'});
+  doc.setDrawColor(224,27,34);doc.setLineWidth(1);doc.line(PW/2-22,262,PW/2+22,262);
+  doc.setFontSize(13);doc.setTextColor(200,200,200);
+  doc.text((nm?'Enviado por '+nm+'  ·  ':'')+dt,PW/2,292,{align:'center'});
+  doc.text(lst.length?`${lst.length} ${lst.length===1?'imagem com correção':'imagens com correção'}  ·  ${N-lst.length} aprovadas`:'Nenhuma correção: todas as imagens aprovadas',PW/2,314,{align:'center'});
+  if(lst.length){doc.setFontSize(11);doc.setTextColor(150,150,150);doc.text('Imagens: '+lst.map(id=>String(ids.indexOf(id)+1).padStart(2,'0')).join(', '),PW/2,345,{align:'center',maxWidth:700})}
+  doc.setFontSize(10);doc.setTextColor(110,110,110);doc.text('Render realizado por JV Arts',PW/2,PH-40,{align:'center'});
+  const W=lst.length>20?1200:1500;
+  for(let k=0;k<lst.length;k++){const id=lst[k];aviso(`Montando o PDF... imagem ${k+1} de ${lst.length}`);
+    const dataUrl=await compoe(id,W);doc.addPage();const n=ids.indexOf(id)+1;
+    doc.setTextColor(20,20,20);doc.setFontSize(16);doc.text('Imagem '+String(n).padStart(2,'0'),36,38);
+    doc.setFontSize(9);doc.setTextColor(140,140,140);doc.text('Viva Piri 2026  ·  JV Arts',PW-36,38,{align:'right'});
+    const iw=PW-72,ih=iw*9/16,iy=50;doc.addImage(dataUrl,'JPEG',36,iy,iw,ih);
+    const t=(ta(id).value||'').trim();let y=iy+ih+22;
+    doc.setFontSize(10);doc.setTextColor(224,27,34);doc.text('CORREÇÃO',36,y);y+=15;
+    doc.setFontSize(11.5);doc.setTextColor(20,20,20);
+    const linhas=doc.splitTextToSize(t||(draws[id]&&draws[id].length?'Ver marcação em vermelho na imagem.':''),PW-72);
+    for(const l of linhas){if(y>PH-20){doc.addPage();y=40}doc.text(l,36,y);y+=15}}
+  const blob=doc.output('blob');const nomeArq='Correcoes Viva Piri 2026'+(nm?' - '+nm.replace(/[^\p{L}\p{N} ]/gu,'').slice(0,40):'')+'.pdf';
+  ultimo=new File([blob],nomeArq,{type:'application/pdf'});return ultimo}
+function baixa(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+const bE=document.getElementById('enviar'),bB=document.getElementById('baixar');
+bE.addEventListener('click',async()=>{bE.disabled=bB.disabled=true;
+  try{const f=await gerarPDF();aviso('Enviando para a JV Arts...');
+    const fd=new FormData();const nm=(document.getElementById('nome').value||'').trim();
+    fd.append('_subject','Correções Viva Piri 2026'+(nm?' - '+nm:''));fd.append('_captcha','false');fd.append('_template','box');
+    fd.append('Cliente',nm||'(não informado)');fd.append('Correções',resumo());fd.append('attachment',f,f.name);
+    await fetch('https://formsubmit.co/'+EMAIL,{method:'POST',body:fd,mode:'no-cors'});
+    aviso('Pronto! Suas correções foram enviadas para a JV Arts. Obrigado!');document.getElementById('depois').classList.add('on')}
+  catch(e){aviso('Não consegui enviar daqui. Toque em "Baixar PDF" e mande o arquivo no WhatsApp da JV Arts.',true);document.getElementById('depois').classList.add('on')}
+  bE.disabled=bB.disabled=false});
+bB.addEventListener('click',async()=>{bB.disabled=true;try{const f=await gerarPDF();baixa(f);aviso('PDF baixado.')}catch(e){aviso('Não foi possível gerar o PDF neste aparelho.',true)}bB.disabled=false});
+document.getElementById('zap').addEventListener('click',async()=>{try{const f=ultimo||await gerarPDF();
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:f.name,text:'Correções do Projeto 3D Viva Piri 2026'});return}
+  baixa(f);setTimeout(()=>{location.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Olá! Segue em anexo o PDF com as correções do Projeto 3D Viva Piri 2026.\n\n'+resumo())},600)}catch(e){}});
+
 
 }
 </script>
