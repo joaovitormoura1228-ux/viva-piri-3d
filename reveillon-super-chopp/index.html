@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Réveillon Super Chopp · 31 Dez · Niquelândia-GO</title>
+<meta name="description" content="Réveillon Super Chopp · Allegra Beer. 31 de dezembro, quinta, no Allegra Supermercado em Niquelândia-GO. Ingressos online e reserva de mesas.">
+<meta property="og:title" content="Réveillon Super Chopp · 31 Dez">
+<meta property="og:description" content="Ingressos online, reserva de mesas e localização. Allegra Supermercado · Niquelândia-GO.">
+<meta property="og:image" content="https://joaovitormoura1228-ux.github.io/viva-piri-3d/reveillon-super-chopp/thumb.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6efe8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3d261c;--mut:#7a5e50;--gold:#b98a3e;--gold2:#e2c27f;--copper:#c46d32;--wine:#9b4a43;--card:#fffdfb}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;color:var(--ink);font:400 15px/1.5 Montserrat,system-ui,sans-serif;background:#f6efe8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:url(img/bg.jpg) center/cover no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(255,250,245,.55),rgba(255,248,240,.15) 70%)}
+.col{width:100%;max-width:460px;margin:0 auto;padding:28px 18px 40px}
+.topo{display:flex;align-items:center;justify-content:center;gap:16px}
+.topo img{height:42px;width:auto}
+.topo i{width:1px;height:34px;background:var(--gold)}
+.apres{text-align:center;font-size:9.5px;letter-spacing:.42em;color:var(--mut);margin:8px 0 0;font-weight:500}
+.std{display:flex;align-items:center;gap:10px;justify-content:center;margin:22px 0 4px;font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--wine);text-transform:uppercase;text-align:center}
+.std::before,.std::after{content:"";height:1px;flex:1;max-width:46px;background:linear-gradient(90deg,transparent,var(--gold))}
+.std::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.logo{display:block;width:84%;margin:10px auto 0;filter:drop-shadow(0 10px 18px rgba(120,70,30,.25))}
+/* carrossel */
+.car{position:relative;margin:18px 0 0;border-radius:16px;overflow:hidden;box-shadow:0 22px 50px -18px rgba(90,50,20,.55),0 0 0 1px rgba(185,138,62,.45)}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trk::-webkit-scrollbar{display:none}
+.trk img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;scroll-snap-align:center;display:block;cursor:zoom-in;background:#efe4d8}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:7px}
+.dots b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(120,80,40,.35);transition:.3s}
+.dots b.on{background:var(--gold);width:20px;border-radius:6px}
+/* divisor brilho */
+.div{position:relative;height:30px;margin:22px 26px 14px}
+.div::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
+.div svg{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:#fff;filter:drop-shadow(0 0 5px rgba(226,194,127,1)) drop-shadow(0 0 2px rgba(185,138,62,.9))}
+/* botões */
+.bt{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:13px 16px 13px 13px;margin:0 0 12px;text-decoration:none;color:var(--ink);box-shadow:0 10px 26px -14px rgba(90,50,20,.55),0 0 0 1px rgba(185,138,62,.35);transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.bt:active{transform:scale(.98)}
+@media(hover:hover){.bt:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(90,50,20,.6),0 0 0 1px rgba(185,138,62,.7)}}
+.ic{flex:0 0 50px;height:50px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#f3dca6,#c9984a 55%,#a5732f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ic svg{width:27px;height:27px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(90,50,20,.4))}
+.tx{flex:1}
+.tx b{display:block;font-weight:700;font-size:13.5px;letter-spacing:.02em;text-transform:uppercase}
+.tx span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:1px}
+.ar{flex:0 0 auto;width:18px;height:18px;fill:var(--gold)}
+.bt.off{opacity:.7;pointer-events:none}
+.bt.off .tx span{font-style:italic}
+/* blocos */
+.sec{margin:30px 0 0}
+.sec h2{text-align:center;font-size:11px;font-weight:600;letter-spacing:.36em;color:var(--wine);text-transform:uppercase;margin:0 0 14px}
+.sec h2 small{display:block;font:italic 500 21px/1.2 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:6px}
+.pic{border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(90,50,20,.55),0 0 0 1px rgba(185,138,62,.4)}
+.pic img{display:block;width:100%;height:auto;cursor:zoom-in}
+.inclui{background:rgba(255,253,251,.88);border-radius:14px;padding:18px 20px;margin:12px 0 12px;box-shadow:0 0 0 1px rgba(185,138,62,.35)}
+.inclui p{font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
+.inclui ul{list-style:none;padding:0;display:grid;gap:7px}
+.inclui li{position:relative;padding-left:18px;font-size:14px}
+.inclui li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info div{background:rgba(255,253,251,.88);border-radius:12px;padding:13px 14px;box-shadow:0 0 0 1px rgba(185,138,62,.3)}
+.info small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+.info strong{display:block;font-size:13.5px;font-weight:600;margin-top:3px;line-height:1.3}
+.info .chef{grid-column:1/-1;text-align:center}
+.info .chef strong{font:italic 500 22px/1.2 'Playfair Display',serif;color:var(--wine)}
+.info .chef em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;margin-top:3px}
+.rod{text-align:center;margin:36px 0 0;font-size:10px;letter-spacing:.3em;color:var(--mut);text-transform:uppercase}
+.rod .topo img{height:34px}
+.rod p{margin-top:10px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:9;background:rgba(30,18,12,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+.lb button{position:absolute;top:12px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main class="col">
+
+  <div class="topo"><img src="img/logo_alegra.png" alt="Allegra"><i></i><img src="img/logo_choperia.png" alt="Super Chopp"></div>
+  <p class="apres">APRESENTAM</p>
+
+  <p class="std">31 Dez · Quinta · Niquelândia-GO</p>
+  <img class="logo" src="img/logo.png" alt="Réveillon Super Chopp · Allegra Beer" width="900" height="513">
+
+  <div class="car">
+    <div class="trk" id="trk">
+      <img src="img/flyer1.jpg" alt="Banda Raízes de Veneza · Réveillon Super Chopp">
+      <img src="img/flyer2.jpg" alt="Réveillon Super Chopp · 31 de dezembro · Allegra Supermercado" loading="lazy">
+      <img src="img/flyer3.jpg" alt="Save the date · 31 Dez · Gastronomia Chef Gilmar Borges" loading="lazy">
+      <img src="img/flyer4.jpg" alt="Réveillon Super Chopp · Gastronomia Chef Gilmar" loading="lazy">
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="div" aria-hidden="true">
+    <svg style="left:22%" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>
+    <svg style="left:50%" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>
+    <svg style="left:78%" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>
+  </div>
+
+  <a class="bt" href="https://mepay.meep.cloud/superChoppAllegraBeer/06ca1b73-0678-e4c2-4d23-90c1a0a81cf5/product/eb1833e3-a768-474e-a6ff-5e6b62c2cbf3?listId=1fe9fed7-fcd3-4f70-8ae1-ebc7c774c020" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h17A1.5 1.5 0 0 1 22 6.5V10a2 2 0 0 0 0 4v3.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5V14a2 2 0 0 0 0-4V6.5zM15 7v2h1.6V7H15zm0 4v2h1.6v-2H15zm0 4v2h1.6v-2H15z"/></svg></span>
+    <span class="tx"><b>Ingressos online</b><span>Compre o seu sem sair de casa</span></span>
+    <svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7-1.4-1.4L13.2 12 7.6 6.4z"/></svg>
+  </a>
+
+  <a class="bt" href="https://wa.me/5562985282361?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20R%C3%A9veillon%20Super%20Chopp." target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h18v2.5H3zM5 10.5h2.2V20H5zm11.8 0H19V20h-2.2zM6 4h12l1.5 3h-15z"/></svg></span>
+    <span class="tx"><b>Reserva de mesa</b><span>Garanta seu lugar com Aninha Morais</span></span>
+    <svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7-1.4-1.4L13.2 12 7.6 6.4z"/></svg>
+  </a>
+
+  <a class="bt" href="https://www.google.com/maps/search/?api=1&query=Allegra%20Supermercado%20Avenida%20das%20Am%C3%A9ricas%20Niquel%C3%A2ndia%20GO" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+    <span class="tx"><b>Localização</b><span>Allegra Supermercado · Av. das Américas, Centro · Niquelândia-GO</span></span>
+    <svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7-1.4-1.4L13.2 12 7.6 6.4z"/></svg>
+  </a>
+
+  <section class="sec rv">
+    <h2>Reserva de mesa<small>Mapa de mesas</small></h2>
+    <div class="pic"><img src="img/mapa.jpg" alt="Mapa de mesas do Réveillon Super Chopp" loading="lazy"></div>
+    <div class="inclui">
+      <p>A mesa inclui</p>
+      <ul>
+        <li>Open food</li>
+        <li>1 garrafa de espumante Casa Perini Moscatel</li>
+        <li>4 taças</li>
+        <li>1 mesa + 4 cadeiras</li>
+        <li>Área reservada</li>
+        <li>Atendimento exclusivo de garçons</li>
+      </ul>
+    </div>
+    <a class="bt" href="https://wa.me/5562985282361?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20R%C3%A9veillon%20Super%20Chopp." target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
+      <span class="tx"><b>Reserve sua mesa</b><span>Aninha Morais · (62) 98528-2361</span></span>
+      <svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7-1.4-1.4L13.2 12 7.6 6.4z"/></svg>
+    </a>
+  </section>
+
+  <section class="sec rv">
+    <h2>O evento<small>Virada 2027</small></h2>
+    <div class="info">
+      <div><small>Data</small><strong>31 de dezembro<br>Quinta-feira</strong></div>
+      <div><small>Local</small><strong>Allegra Supermercado<br>Niquelândia-GO</strong></div>
+      <div><small>Atração</small><strong>Banda Raízes de Veneza</strong></div>
+      <div><small>Na mesa</small><strong>Open food + espumante</strong></div>
+      <div class="chef"><small>Gastronomia assinada pelo</small><strong>Chef Gilmar Borges</strong><em>Embaixador da gastronomia brasileira</em></div>
+    </div>
+  </section>
+
+  <footer class="rod">
+    <div class="topo"><img src="img/logo_alegra.png" alt="Allegra"><i></i><img src="img/logo_choperia.png" alt="Super Chopp"></div>
+    <p>Réveillon Super Chopp · Allegra Beer</p>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="Imagem ampliada"><button aria-label="Fechar">×</button><img alt=""></div>
+
+<script>
+/* carrossel */
+const trk=document.getElementById('trk'),dots=document.getElementById('dots'),n=trk.children.length;
+for(let i=0;i<n;i++){const b=document.createElement('b');dots.appendChild(b)}
+const cur=()=>Math.round(trk.scrollLeft/trk.clientWidth);
+const paint=()=>[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===cur()));
+trk.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});paint();
+let auto=setInterval(()=>{trk.scrollTo({left:((cur()+1)%n)*trk.clientWidth,behavior:'smooth'})},3800);
+['touchstart','pointerdown'].forEach(e=>trk.addEventListener(e,()=>clearInterval(auto),{passive:true}));
+/* lightbox */
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.trk img,.pic img').forEach(im=>im.addEventListener('click',()=>{li.src=im.src;li.alt=im.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
