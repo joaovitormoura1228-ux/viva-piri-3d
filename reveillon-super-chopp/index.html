@@ -37,8 +37,13 @@ body{min-height:100vh;color:var(--ink);font:400 15px/1.5 Montserrat,system-ui,sa
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:7px}
 .dots b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(120,80,40,.35);transition:.3s}
 .dots b.on{background:var(--gold);width:20px;border-radius:6px}
+.swipe{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;font-size:10px;font-weight:600;letter-spacing:.3em;color:var(--wine);text-transform:uppercase}
+.swipe svg{width:26px;height:14px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.4s ease-in-out infinite}
+.swipe svg:first-child{transform:scaleX(-1);animation-name:nudgeL}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes nudgeL{0%,100%{transform:scaleX(-1) translateX(0)}50%{transform:scaleX(-1) translateX(6px)}}
 /* divisor brilho */
-.div{position:relative;height:30px;margin:22px 26px 14px}
+.div{position:relative;height:30px;margin:16px 26px 14px}
 .div::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
 .div svg{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:#fff;filter:drop-shadow(0 0 5px rgba(226,194,127,1)) drop-shadow(0 0 2px rgba(185,138,62,.9))}
 /* botões */
@@ -102,6 +107,7 @@ body{min-height:100vh;color:var(--ink);font:400 15px/1.5 Montserrat,system-ui,sa
     </div>
     <div class="dots" id="dots"></div>
   </div>
+  <p class="swipe" aria-hidden="true"><svg viewBox="0 0 26 14"><path d="M1 7h22M17 1l6 6-6 6"/></svg>Arraste para o lado<svg viewBox="0 0 26 14"><path d="M1 7h22M17 1l6 6-6 6"/></svg></p>
 
   <div class="div" aria-hidden="true">
     <svg style="left:22%" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>
