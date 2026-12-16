@@ -148,6 +148,41 @@ footer p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;co
 .logof{width:clamp(150px,26vw,260px);margin-top:14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
 footer{padding:28px 16px 34px}
 .linha{height:4px;background:linear-gradient(90deg,#3a0b0d,#d10f14 50%,#3a0b0d)}
+.capa3{position:relative;text-align:center;margin:clamp(22px,4vw,40px) 0 clamp(40px,6vw,64px);padding:clamp(44px,7vw,80px) clamp(16px,4vw,40px) clamp(40px,6vw,64px);background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(209,15,20,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.cn{position:absolute;width:26px;height:26px;border:0 solid rgba(224,27,34,.85);pointer-events:none;z-index:2}
+.cn.tl{top:0;left:0;border-top-width:1px;border-left-width:1px}.cn.tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
+.cn.bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.cn.br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.logo3{width:clamp(170px,24vw,250px);display:block;margin:0 auto clamp(26px,4vw,36px);filter:drop-shadow(0 14px 30px rgba(0,0,0,.7))}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto clamp(26px,4vw,34px)}
+.orn i{height:1px;width:clamp(50px,10vw,110px);background:linear-gradient(90deg,transparent,var(--red))}
+.orn i:last-child{background:linear-gradient(90deg,var(--red),transparent)}
+.orn b{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--red);box-shadow:0 0 12px rgba(224,27,34,.6)}
+.orn.pq{margin:clamp(26px,4vw,34px) auto 18px}.orn.pq i{width:36px}
+.tt{font-weight:200;font-size:clamp(40px,7vw,78px);line-height:1;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.tt b{font-weight:600;background:linear-gradient(180deg,#fff 30%,#ff4a4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cli2{margin:clamp(22px,3vw,30px) 0 0;font-weight:400;font-size:clamp(13px,1.8vw,17px);letter-spacing:.28em;text-transform:uppercase;color:#e9e9e9}
+.cli2 span{display:block;font-size:10px;letter-spacing:.4em;color:var(--dim);margin-bottom:8px;font-weight:500}
+.moldura{position:relative;padding:12px}
+.moldura .cn{width:34px;height:34px}
+.cap{text-align:center;margin:16px 0 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.cap em,.rod em{font-style:normal;color:var(--red);margin:0 10px}
+.tag3d{margin-left:0;padding:2px 0 2px 14px;background:none;box-shadow:none;border-left:2px solid var(--red);font-weight:500;font-size:15px;letter-spacing:.3em}
+.tag3d::after{display:none}
+.tit b.d{display:inline-block;width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--red);margin:0 4px}
+.img::before,.img::after{content:"";position:absolute;width:22px;height:22px;z-index:3;pointer-events:none}
+.img::before{top:8px;left:8px;border-top:1px solid rgba(255,255,255,.7);border-left:1px solid rgba(255,255,255,.7)}
+.img::after{bottom:8px;right:8px;border-bottom:1px solid rgba(255,255,255,.7);border-right:1px solid rgba(255,255,255,.7)}
+.leg{background:linear-gradient(90deg,rgba(224,27,34,.14),#181818 40%);border-color:#262626}
+.passos li{position:relative;overflow:hidden}
+.passos li::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--red),transparent 70%)}
+.passos span{font-size:28px;font-weight:200;letter-spacing:.06em;color:var(--red)}
+@media(max-width:600px){.cap{display:none}.moldura{padding:8px}}
+.rod{text-align:center;padding:clamp(80px,10vw,120px) 16px 40px}
+.rod .orn{margin-bottom:34px}
+.rod img{width:150px;display:block;margin:0 auto 18px}
+.rod p{margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.rod .ctt{margin-top:12px;letter-spacing:.18em}
+.rod .ctt a{color:var(--mut);text-decoration:none}.rod .ctt a:hover{color:#fff}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:12px}
 #zoom img{max-width:100%;max-height:100%;border-radius:8px}
 #zoom.on{display:flex}
@@ -157,25 +192,29 @@ footer{padding:28px 16px 34px}
 <body>
 <div class="barra" id="barra"><div class="in"><img src="logo_3d.png" alt="JV Arts"><span><i class="lbl" style="font-style:normal">Imagem </i><b id="bAt">01</b> / 26</span><a class="c" href="#fimx" style="color:inherit;text-decoration:none"><b id="bC">0</b> <i id="bL" style="font-style:normal">correções</i> · <u style="text-decoration:none;color:var(--ink)">Enviar</u></a></div><div class="prog" id="prog"></div></div>
 <div class="wrap">
-<header class="capa2">
-  <div class="topo"><h1 class="tarja">Apresentação<br>Projeto 3D</h1><img class="logo2" src="logo_3d.png" alt="JV Arts"></div>
-  <p class="cli">Cliente: Caldas Paradise Réveillon 2027</p>
+<header class="capa3">
+  <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
+  <img class="logo3" src="logo_3d.png" alt="JV Arts">
+  <div class="orn"><i></i><b></b><i></i></div>
+  <p class="eb">Apresentação</p>
+  <h1 class="tt">Projeto <b>3D</b></h1>
+  <p class="cli2"><span>Cliente</span>Caldas Paradise Réveillon 2027</p>
+  <div class="orn pq"><i></i><b></b><i></i></div>
   <p class="by">Render realizado por JV Arts</p>
 </header>
-<div class="corte"></div>
-<div class="hero"><img src="img/I10.jpg" alt="Caldas Paradise Réveillon 2027" width="2000" height="1125"></div>
+<div class="moldura"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span><div class="hero"><img src="img/I10.jpg" alt="Caldas Paradise Réveillon 2027" width="2000" height="1125"></div><p class="cap">Imagem em destaque <em>•</em> Caldas Paradise Réveillon 2027</p></div>
 <p class="guia">Aqui estão as <em>26 imagens</em> do projeto 3D para a sua aprovação. Revise com calma, uma por uma. Se estiver tudo certo numa imagem, não precisa fazer nada: ela já conta como aprovada.</p>
-<div class="tit">Como revisar</div>
+<div class="tit"><b class="d"></b>Como revisar<b class="d"></b></div>
 <ol class="passos">
 <li><span>01</span><h3>Veja cada imagem</h3><p>Role a página ou toque numa miniatura da visão geral. Toque na foto para ampliar.</p></li>
 <li><span>02</span><h3>Marque com a canetinha</h3><p>Toque no botão vermelho <i class="pen-ic"></i> no canto da foto e circule ou risque com o dedo onde quer mudar. Tem Desfazer e Limpar. Toque em Concluir quando terminar.</p></li>
 <li><span>03</span><h3>Escreva a correção</h3><p>No campo logo abaixo da imagem, explique o que quer mudar. Tudo fica guardado neste aparelho, mesmo se fechar a página.</p></li>
 <li><span>04</span><h3>Envie para a JV Arts</h3><p>No final da página, coloque seu nome, toque em <b>Enviar por e-mail</b> e depois em <b>Mandar o PDF no WhatsApp</b>. Vai um PDF com as imagens marcadas e os textos.</p></li>
 </ol>
-<div class="tit">Visão geral</div>
+<div class="tit"><b class="d"></b>Visão geral<b class="d"></b></div>
 <nav class="ind" id="ind" aria-label="Índice das imagens"></nav>
 <p class="dica">Toque numa miniatura para ir direto à imagem. As marcadas em vermelho já têm correção.</p>
-<div class="tit">Imagens para aprovação</div>
+<div class="tit"><b class="d"></b>Imagens para aprovação<b class="d"></b></div>
 <main id="lista"></main>
 <section class="fim" id="fimx">
   <h2>Terminou de revisar?</h2>
@@ -188,18 +227,7 @@ footer{padding:28px 16px 34px}
   <div id="msg" role="status"></div>
 </section>
 </div>
-<section class="contato">
-  <div class="wrap ct">
-    <img class="cel" src="celular.jpg" alt="Instagram da JV Arts no celular" loading="lazy" width="470" height="710">
-    <div class="cinfo">
-      <p class="eb">Fale com a JV Arts</p>
-      <a class="pill ig" href="https://instagram.com/jv_arts61" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></i>@Jv_arts61</a>
-      <a class="pill wa" href="https://wa.me/5562999463402" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></i>62 99946-3402</a>
-      <img class="logof" src="logo_3d.png" alt="JV Arts">
-    </div>
-  </div>
-</section>
-<footer><p>Render realizado por JV Arts</p></footer>
+<footer class="rod"><div class="orn"><i></i><b></b><i></i></div><img src="logo_3d.png" alt="JV Arts"><p>Render realizado por JV Arts</p><p class="ctt"><a href="https://instagram.com/jv_arts61" target="_blank" rel="noopener">@Jv_arts61</a><em>•</em><a href="https://wa.me/5562999463402" target="_blank" rel="noopener">(62) 99946-3402</a></p></footer>
 <div class="linha"></div>
 <div id="zoom"><img alt=""></div>
 <script>
