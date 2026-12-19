@@ -264,18 +264,17 @@ footer{padding:28px 16px 34px}
 <li><span>01</span><h3>Veja cada imagem</h3><p>Role a página ou toque numa miniatura da visão geral. Toque na foto para ampliar.</p></li>
 <li><span>02</span><h3>Marque com a canetinha</h3><p>Toque no botão vermelho <i class="pen-ic"></i> no canto da foto e circule ou risque com o dedo onde quer mudar. Tem Desfazer e Limpar. Toque em Concluir quando terminar.</p></li>
 <li><span>03</span><h3>Aprove ou escreva a correção</h3><p>Imagem certa? Marque o quadradinho <b>Imagem sem alteração</b>. Se precisar mudar algo, explique no campo logo abaixo. Tudo fica guardado neste aparelho, mesmo se fechar a página.</p></li>
-<li><span>04</span><h3>Envie para a JV Arts</h3><p>No final da página, coloque seu nome, toque em <b>Enviar por e-mail</b> e depois em <b>Mandar o PDF no WhatsApp</b>. Vai um PDF com as imagens marcadas e os textos.</p></li>
+<li><span>04</span><h3>Envie para a JV Arts</h3><p>No final da página, coloque seu nome e toque em <b>Enviar correções no WhatsApp</b>. O PDF com tudo que você revisou vai direto para a JV Arts.</p></li>
 </ol>
 <p class="guia">Aqui estão as <em>113 imagens</em> do projeto 3D para a sua aprovação. Revise com calma, uma por uma. Se estiver tudo certo numa imagem, marque o quadradinho <em>Imagem sem alteração</em> logo abaixo dela.</p>
 <div class="tit"><b class="d"></b>Imagem por imagem<b class="d"></b></div>
 <main id="lista"></main>
 <section class="fim" id="fimx">
   <h2>Terminou de revisar?</h2>
-  <p>Faça os dois passos abaixo. Nos dois vai um PDF com as imagens que você marcou e o texto de cada correção. Imagens marcadas como <b>sem alteração</b> ficam aprovadas.</p>
+  <p>Coloque seu nome e toque no botão abaixo. Vai um PDF com todas as imagens: as aprovadas (<b>sem alteração</b>), as que têm correção, com o texto e a marcação, e as que ficaram sem revisar.</p>
   <input class="nome" id="nome" type="text" placeholder="Seu nome" autocomplete="name">
-  <div class="opc">
-    <div class="op"><span class="opn">Passo 1</span><h3>Enviar por e-mail</h3><p>O PDF vai direto para o e-mail da JV Arts. Basta um toque.</p><button class="pri" id="enviar" type="button">Enviar por e-mail</button></div>
-    <div class="op"><span class="opn">Passo 2</span><h3>Baixar PDF e mandar no WhatsApp</h3><p>Baixe o PDF e mande para a JV Arts no WhatsApp <span style="white-space:nowrap">(62) 99946-3402</span>.</p><button class="sec2" id="baixar" type="button">Baixar PDF</button><button class="sec2" id="zap" type="button">Mandar o PDF no WhatsApp</button></div>
+  <div class="opc" style="grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto">
+    <div class="op"><span class="opn">Último passo</span><h3>Enviar para a JV Arts</h3><p>Toque no botão: o PDF com as imagens aprovadas, as correções e as marcações é gerado na hora e vai direto para o WhatsApp da JV Arts <span style="white-space:nowrap">(62) 99946-3402</span>.</p><button class="pri" id="zap" type="button">Enviar correções no WhatsApp</button></div>
   </div>
   <div id="msg" role="status"></div>
 </section>
@@ -451,20 +450,17 @@ async function gerarPDF(){
   const blob=doc.output('blob');const nomeArq='Correcoes Viva Piri 2026'+(nm?' - '+nm.replace(/[^\p{L}\p{N} ]/gu,'').slice(0,40):'')+'.pdf';
   ultimo=new File([blob],nomeArq,{type:'application/pdf'});return ultimo}
 function baixa(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-const bE=document.getElementById('enviar'),bB=document.getElementById('baixar');
-bE.addEventListener('click',async()=>{bE.disabled=bB.disabled=true;
-  try{const f=await gerarPDF();aviso('Enviando para a JV Arts...');
-    const fd=new FormData();const nm=(document.getElementById('nome').value||'').trim();
-    fd.append('_subject','Correções Viva Piri 2026'+(nm?' - '+nm:''));fd.append('_captcha','false');fd.append('_template','box');
-    fd.append('Cliente',nm||'(não informado)');fd.append('Correções',resumo());fd.append('attachment',f,f.name);
-    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),40000);await fetch('https://formsubmit.co/'+EMAIL,{method:'POST',body:fd,mode:'no-cors',signal:ac.signal});clearTimeout(to);
-    aviso('Pronto! Suas correções foram enviadas para o e-mail da JV Arts. Obrigado!');0}
-  catch(e){aviso('Não consegui enviar por e-mail daqui. Faça o Passo 2: baixe o PDF e mande no WhatsApp da JV Arts.',true);0}
-  bE.disabled=bB.disabled=false});
-bB.addEventListener('click',async()=>{bB.disabled=true;try{const f=await gerarPDF();baixa(f);aviso('PDF baixado.')}catch(e){aviso('Não foi possível gerar o PDF neste aparelho.',true)}bB.disabled=false});
-document.getElementById('zap').addEventListener('click',async()=>{try{const f=ultimo||await gerarPDF();
-  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:f.name,text:'Correções do Projeto 3D Viva Piri 2026'});return}
-  baixa(f);setTimeout(()=>{location.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Olá! Segue em anexo o PDF com as correções do Projeto 3D Viva Piri 2026.\n\n'+resumo())},600)}catch(e){}});
+const bZ=document.getElementById('zap');let pronto=null;
+function abreZap(f){baixa(f);setTimeout(()=>{location.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Olá! Segue em anexo o PDF com as correções do Projeto 3D Viva Piri 2026.\n\n'+resumo())},700)}
+async function compartilha(f){if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:f.name,text:'Correções do Projeto 3D Viva Piri 2026'});return true}abreZap(f);return true}
+bZ.addEventListener('click',async()=>{
+  if(pronto){const f=pronto;pronto=null;bZ.textContent='Enviar correções no WhatsApp';try{await compartilha(f);aviso('Pronto! Escolha o WhatsApp e a conversa da JV Arts para enviar o PDF. Obrigado!')}catch(e){if(e&&e.name==='AbortError'){aviso('Envio cancelado. Toque no botão para tentar de novo.',true)}else{abreZap(f);aviso('O PDF foi baixado. Anexe ele na conversa do WhatsApp que abriu.')}}return}
+  bZ.disabled=true;
+  try{const f=await gerarPDF();bZ.disabled=false;
+    try{await compartilha(f);aviso('Pronto! Escolha o WhatsApp e a conversa da JV Arts para enviar o PDF. Obrigado!')}
+    catch(e){if(e&&e.name==='NotAllowedError'){pronto=f;bZ.textContent='PDF pronto. Toque para enviar';aviso('O PDF está pronto. Toque no botão de novo para enviar no WhatsApp.')}
+      else if(e&&e.name==='AbortError'){aviso('Envio cancelado. Toque no botão para tentar de novo.',true)}else{abreZap(f);aviso('O PDF foi baixado. Anexe ele na conversa do WhatsApp que abriu.')}}}
+  catch(e){bZ.disabled=false;aviso('Não foi possível gerar o PDF neste aparelho.',true)}});
 
 
 }
