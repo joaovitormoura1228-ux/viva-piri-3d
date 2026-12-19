@@ -274,7 +274,7 @@ footer{padding:28px 16px 34px}
   <p>Coloque seu nome e toque no botão abaixo. Vai um PDF com todas as imagens: as aprovadas (<b>sem alteração</b>), as que têm correção, com o texto e a marcação, e as que ficaram sem revisar.</p>
   <input class="nome" id="nome" type="text" placeholder="Seu nome" autocomplete="name">
   <div class="opc" style="grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto">
-    <div class="op"><span class="opn">Último passo</span><h3>Enviar para a JV Arts</h3><p>Toque no botão: o PDF com as imagens aprovadas, as correções e as marcações é gerado na hora e vai direto para o WhatsApp da JV Arts <span style="white-space:nowrap">(62) 99946-3402</span>.</p><button class="pri" id="zap" type="button">Enviar correções no WhatsApp</button></div>
+    <div class="op"><span class="opn">Último passo</span><h3>Enviar para a JV Arts</h3><p>Toque no botão: o PDF com as imagens aprovadas, as correções e as marcações é gerado na hora e vai direto para o e-mail e o WhatsApp da JV Arts <span style="white-space:nowrap">(62) 99946-3402</span>.</p><button class="pri" id="zap" type="button">Enviar correções no WhatsApp</button></div>
   </div>
   <div id="msg" role="status"></div>
 </section>
@@ -451,12 +451,16 @@ async function gerarPDF(){
   ultimo=new File([blob],nomeArq,{type:'application/pdf'});return ultimo}
 function baixa(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 const bZ=document.getElementById('zap');let pronto=null;
+function enviaEmail(f){try{const fd=new FormData();const nm=(document.getElementById('nome').value||'').trim();
+  fd.append('_subject','Correções Viva Piri 2026'+(nm?' - '+nm:''));fd.append('_captcha','false');fd.append('_template','box');
+  fd.append('Cliente',nm||'(não informado)');fd.append('Correções',resumo());fd.append('attachment',f,f.name);
+  return fetch('https://formsubmit.co/'+EMAIL,{method:'POST',body:fd,mode:'no-cors',keepalive:false}).catch(()=>{})}catch(e){}}
 function abreZap(f){baixa(f);setTimeout(()=>{location.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent('Olá! Segue em anexo o PDF com as correções do Projeto 3D Viva Piri 2026.\n\n'+resumo())},700)}
 async function compartilha(f){if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:f.name,text:'Correções do Projeto 3D Viva Piri 2026'});return true}abreZap(f);return true}
 bZ.addEventListener('click',async()=>{
   if(pronto){const f=pronto;pronto=null;bZ.textContent='Enviar correções no WhatsApp';try{await compartilha(f);aviso('Pronto! Escolha o WhatsApp e a conversa da JV Arts para enviar o PDF. Obrigado!')}catch(e){if(e&&e.name==='AbortError'){aviso('Envio cancelado. Toque no botão para tentar de novo.',true)}else{abreZap(f);aviso('O PDF foi baixado. Anexe ele na conversa do WhatsApp que abriu.')}}return}
   bZ.disabled=true;
-  try{const f=await gerarPDF();bZ.disabled=false;
+  try{const f=await gerarPDF();bZ.disabled=false;enviaEmail(f);
     try{await compartilha(f);aviso('Pronto! Escolha o WhatsApp e a conversa da JV Arts para enviar o PDF. Obrigado!')}
     catch(e){if(e&&e.name==='NotAllowedError'){pronto=f;bZ.textContent='PDF pronto. Toque para enviar';aviso('O PDF está pronto. Toque no botão de novo para enviar no WhatsApp.')}
       else if(e&&e.name==='AbortError'){aviso('Envio cancelado. Toque no botão para tentar de novo.',true)}else{abreZap(f);aviso('O PDF foi baixado. Anexe ele na conversa do WhatsApp que abriu.')}}}
